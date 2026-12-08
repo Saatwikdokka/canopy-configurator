@@ -7,6 +7,8 @@ import { Editor } from './editor';
 import { PricingPanel } from './pricing-panel';
 import { createViewer } from './viewer';
 import type { PreviewSource } from './report-download';
+import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/source-sans-3/wght.css';
 import './style.css';
 
 function Viewer({ variant, section, designs, images, onLayout, previewSource }: {

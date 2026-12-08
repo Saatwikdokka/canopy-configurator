@@ -42,7 +42,7 @@ export function Editor({ section, design, images, outline, change }: Props) {
       context.strokeStyle = '#fff';
       context.strokeRect(bounds.x, bounds.y, bounds.w, bounds.h);
       context.lineDashOffset = 5;
-      context.strokeStyle = '#203c32';
+      context.strokeStyle = '#1d1d1d';
       context.strokeRect(bounds.x, bounds.y, bounds.w, bounds.h);
     }
     context.restore();

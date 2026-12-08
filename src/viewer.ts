@@ -57,7 +57,7 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
   key.position.set(4, 7, 5);
   const fill = new DirectionalLight('#dbeaff', 1.5);
   fill.position.set(-5, 4, -3);
-  const grid = new GridHelper(12, 24, '#c2cdc4', '#d6ded6');
+  const grid = new GridHelper(12, 24, '#b8b0ab', '#d9d1cc');
   grid.position.y = -0.012;
   scene.add(sky, key, fill, grid);
 
@@ -128,7 +128,7 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
 
     try {
       grid.visible = false;
-      scene.background = new Color('#edf2eb');
+      scene.background = new Color('#eeeae8');
       renderer.setPixelRatio(1);
       renderer.setSize(width, height, false);
       fabric.paint(designs, images);
