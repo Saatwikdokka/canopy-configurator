@@ -169,6 +169,8 @@ export function createFabricAtlas(root: Object3D) {
     const originalMap = material.map;
     material.map = texture;
     material.color.set('white');
+    material.metalness = 0;
+    material.roughness = 0.95;
     material.needsUpdate = true;
     originalMap?.dispose();
     if (originalMap?.image instanceof ImageBitmap) originalMap.image.close();
@@ -204,4 +206,3 @@ export function createFabricAtlas(root: Object3D) {
   };
   return { outlines, paint };
 }
-

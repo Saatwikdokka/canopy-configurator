@@ -41,7 +41,7 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 0.80;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = VSMShadowMap;
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -70,10 +70,10 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
   key.castShadow = true;
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -4, near: 0.1, far: 20 });
   key.shadow.camera.updateProjectionMatrix();
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 5;
+  key.shadow.mapSize.set(512, 512);
+  key.shadow.radius = 16;
   key.shadow.bias = -0.0004;
-  const floor = new Mesh(new PlaneGeometry(22, 22), new ShadowMaterial({ opacity: 0.18 }));
+  const floor = new Mesh(new PlaneGeometry(22, 22), new ShadowMaterial({ opacity: 0.12 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.012;
   floor.receiveShadow = true;
