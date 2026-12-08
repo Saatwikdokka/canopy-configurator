@@ -57,7 +57,7 @@ export async function createProductionPdf({ configuration, quote, previews, imag
   const doc = await PDFDocument.create();
   const title = 'Canopy production summary';
   doc.setTitle(title);
-  doc.setAuthor('Canopy Studio');
+  doc.setAuthor('Canopy Configurator');
   doc.setSubject(id);
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -66,7 +66,7 @@ export async function createProductionPdf({ configuration, quote, previews, imag
   function header() {
     const page = doc.addPage(pageSize);
     page.drawRectangle({ x: margin, y: 740, width: 14, height: 14, color: amber });
-    page.drawText('CANOPY STUDIO', { x: margin + 22, y: 742, size: 9, font: bold, color: ink });
+    page.drawText('CANOPY CONFIGURATOR', { x: margin + 22, y: 742, size: 9, font: bold, color: ink });
     page.drawLine({ start: { x: margin, y: 727 }, end: { x: pageRight, y: 727 }, thickness: 0.7, color: line });
     return page;
   }

@@ -1,4 +1,4 @@
-# Canopy Studio
+# Canopy Configurator
 
 React, TypeScript, and Three.js tent configurator with synchronized 2D artwork and 3D preview, mock Shopify pricing and cart, and a production PDF download.
 
@@ -29,7 +29,7 @@ Serve the static build from an HTTPS origin or a local loopback server. The buil
 ```html
 <iframe
   src="https://your-private-host.example/canopy/"
-  title="Canopy Studio"
+  title="Canopy Configurator"
   width="100%"
   height="900"
   style="border: 0"

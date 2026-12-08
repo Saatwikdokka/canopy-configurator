@@ -1,8 +1,9 @@
 import {
-  ACESFilmicToneMapping, Box3, Color, DirectionalLight, GridHelper, HemisphereLight,
+  ACESFilmicToneMapping, Box3, Color, DirectionalLight, PlaneGeometry, ShadowMaterial, PMREMGenerator, VSMShadowMap, HemisphereLight,
   MathUtils, Mesh, MeshStandardMaterial, PerspectiveCamera, Scene, Texture, Vector3,
   WebGLRenderer, type Object3D,
 } from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sides, type ModelVariant, type SectionId } from './product';
@@ -10,7 +11,7 @@ import { createFabricAtlas } from './fabric';
 import type { Designs } from './configuration';
 import type { ArtworkImages } from './artwork';
 
-const initialDirection = new Vector3(1, 0.54, 1.28).normalize();
+const initialDirection = new Vector3(0.72, 0.16, 1.35).normalize();
 
 function disposeModel(root: Object3D) {
   const geometries = new Set<Mesh['geometry']>();
@@ -40,7 +41,9 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
   const renderer = new WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = VSMShadowMap;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   host.append(renderer.domElement);
 
@@ -52,14 +55,29 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
   controls.minPolarAngle = 0.1;
   controls.maxPolarAngle = Math.PI * 0.70;
 
-  const sky = new HemisphereLight('#f7fffc', '#a1ada5', 2.6);
-  const key = new DirectionalLight('#fff3df', 3.6);
+  const generator = new PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const environment = generator.fromScene(room, 0.04);
+  scene.environment = environment.texture;
+  scene.environmentIntensity = 0.8;
+  room.dispose();
+  generator.dispose();
+  const sky = new HemisphereLight('#fffaf2', '#99938d', 0.65);
+  const key = new DirectionalLight('#ffefd7', 2.7);
   key.position.set(4, 7, 5);
-  const fill = new DirectionalLight('#dbeaff', 1.5);
+  const fill = new DirectionalLight('#e4ebff', 0.65);
   fill.position.set(-5, 4, -3);
-  const grid = new GridHelper(12, 24, '#b8b0ab', '#d9d1cc');
-  grid.position.y = -0.012;
-  scene.add(sky, key, fill, grid);
+  key.castShadow = true;
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 5, bottom: -4, near: 0.1, far: 20 });
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 5;
+  key.shadow.bias = -0.0004;
+  const floor = new Mesh(new PlaneGeometry(22, 22), new ShadowMaterial({ opacity: 0.18 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.012;
+  floor.receiveShadow = true;
+  scene.add(sky, key, fill, floor);
 
   const request = new AbortController();
   let model: Object3D | undefined;
@@ -77,7 +95,7 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
   function reset() {
     const vertical = MathUtils.degToRad(camera.fov / 2);
     const horizontal = Math.atan(Math.tan(vertical) * camera.aspect);
-    const distance = radius / Math.sin(Math.min(vertical, horizontal)) * 1.12;
+    const distance = radius / Math.sin(Math.min(vertical, horizontal)) * 0.92;
     controls.minDistance = radius * 0.75;
     controls.maxDistance = Math.max(radius * 8, distance * 1.6);
     camera.position.copy(controls.target).addScaledVector(initialDirection, distance);
@@ -127,7 +145,6 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
     const previousBackground = scene.background;
 
     try {
-      grid.visible = false;
       scene.background = new Color('#eeeae8');
       renderer.setPixelRatio(1);
       renderer.setSize(width, height, false);
@@ -142,7 +159,6 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
       });
     } finally {
       scene.background = previousBackground;
-      grid.visible = true;
       renderer.setPixelRatio(pixelRatio);
       if (liveDesign) fabric.paint(liveDesign.designs, liveDesign.images);
       resize();
@@ -174,6 +190,7 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
     root.updateMatrixWorld(true);
     radius = size.length() * scale / 2;
     controls.target.set(0, size.y * scale / 2, 0);
+    root.traverse(node => { if (node instanceof Mesh) node.castShadow = true; });
     scene.add(root);
 
     fabric = createFabricAtlas(root);
@@ -201,8 +218,10 @@ export function createViewer(host: HTMLDivElement, variant: ModelVariant) {
       observer.disconnect();
       controls.dispose();
       if (model) disposeModel(model);
-      grid.geometry.dispose();
-      grid.material.dispose();
+      floor.geometry.dispose();
+      floor.material.dispose();
+      key.shadow.dispose();
+      environment.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     },

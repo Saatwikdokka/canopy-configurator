@@ -16,6 +16,7 @@ function Viewer({ variant, section, designs, images, onLayout, previewSource }: 
   previewSource: RefObject<PreviewSource | null>;
   onLayout: (layout: { variantId: string; outlines: ReadonlyMap<SectionId, Path2D> }) => void;
 }) {
+  const previousSection = useRef(section);
   const host = useRef<HTMLDivElement>(null);
   const viewer = useRef<ReturnType<typeof createViewer> | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -52,7 +53,8 @@ function Viewer({ variant, section, designs, images, onLayout, previewSource }: 
   }, [onLayout, previewSource, variant]);
 
   useEffect(() => {
-    if (status === 'ready') viewer.current?.focus(section);
+    if (status === 'ready' && previousSection.current !== section) viewer.current?.focus(section);
+    previousSection.current = section;
   }, [section, status]);
 
   useEffect(() => {
@@ -69,6 +71,8 @@ function Viewer({ variant, section, designs, images, onLayout, previewSource }: 
         {status === 'error' && 'Could not render this model. Try another size or reload.'}
       </div>
       <div className="canvas-controls" aria-label="Camera controls">
+        <button type="button" className="reset" aria-label="Front camera view" disabled={status !== 'ready'} onClick={() => viewer.current?.focus('front-valance')}>Front</button>
+        <button type="button" className="reset" disabled={status !== 'ready'} onClick={() => viewer.current?.focus('back-valance')}>Rear</button>
         <button type="button" aria-label="Zoom out" title="Zoom out" disabled={status !== 'ready'}
           onClick={() => viewer.current?.zoom(1.25)}>−</button>
         <button type="button" aria-label="Zoom in" title="Zoom in" disabled={status !== 'ready'}
@@ -145,10 +149,6 @@ function App() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="brand-mark" aria-hidden="true"><span /></div>
-        <div className="brand">Canopy Studio</div>
-      </header>
       <main>
         <div className="intro"><h1>{canopy.name}</h1></div>
         <div className="workspace">
