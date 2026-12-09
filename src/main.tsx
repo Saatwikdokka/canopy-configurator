@@ -150,7 +150,13 @@ function App() {
   return (
     <>
       <main>
-        <div className="intro"><h1>{canopy.name}</h1></div>
+        <div className="intro">
+          <div>
+            <h1>{canopy.name}</h1>
+            <p className="design-summary">{variant.label} canopy <span aria-hidden="true">/</span> Editing {section.label.toLowerCase()}</p>
+          </div>
+          <a className="review-estimate" href="#order-summary">Review estimate <span aria-hidden="true">↓</span></a>
+        </div>
         <div className="workspace">
           <div className="preview">
             <Viewer key={variant.id} variant={variant} section={sectionId} designs={config.sections} images={images} onLayout={setLayout} previewSource={previewSource} />

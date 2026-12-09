@@ -68,10 +68,10 @@ export function PricingPanel({ configuration, images, previewSource, previewRead
   }
 
   return (
-    <section className="panel-group pricing" aria-label="Price and cart">
+    <section id="order-summary" className="panel-group pricing" aria-label="Price and cart">
       <div className="pricing-heading">
-        <h2>Price</h2>
-        <span className="mock-label">Demo pricing</span>
+        <h2>Your estimate</h2>
+        <span className="currency-label">USD</span>
       </div>
       {quote && (
         <dl className="price-breakdown">
@@ -92,19 +92,20 @@ export function PricingPanel({ configuration, images, previewSource, previewRead
         </div>
       )}
       <button className="add-to-cart" type="button" disabled={!quote || adding} onClick={() => void addToCart()}>
-        {adding ? 'Adding to mock cart…' : 'Add to mock cart'}
+        {adding ? 'Adding to cart…' : 'Add to cart'}
       </button>
+      <p className="cart-note">Preview cart only. No payment is taken.</p>
       <ReportDownload configuration={configuration} quote={quote} images={images}
         previewSource={previewSource} previewReady={previewReady} />
       {cartError && <p className="error" role="alert">{cartError}</p>}
       {receipt && (
         <div className="cart-receipt">
           <p role="status">
-            Added {addedSize} canopy at {money(receipt.quote.totalCents, receipt.quote.currency)}. Mock cart contains {receipt.itemCount}{' '}
+            Added {addedSize} canopy at {money(receipt.quote.totalCents, receipt.quote.currency)}. Cart contains {receipt.itemCount}{' '}
             {receipt.itemCount === 1 ? 'item' : 'items'}.
           </p>
           <details>
-            <summary>Cart line details</summary>
+            <summary>Configuration details</summary>
             <dl>
               <dt>Configuration ID</dt><dd><code>{receipt.configurationId}</code></dd>
               <dt>Merchandise ID</dt><dd><code>{receipt.line.merchandiseId}</code></dd>

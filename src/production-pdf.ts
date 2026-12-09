@@ -78,7 +78,7 @@ export async function createProductionPdf({ configuration, quote, previews, imag
   if (quote) {
     const amount = new Intl.NumberFormat('en-US', { style: 'currency', currency: quote.currency })
       .format(quote.totalCents / 100) + ' ' + quote.currency;
-    overview.drawText('DEMO QUOTE', { x: pageRight - bold.widthOfTextAtSize('DEMO QUOTE', 8), y: 669, size: 8, font: bold, color: muted });
+    overview.drawText('ESTIMATED PRICE', { x: pageRight - bold.widthOfTextAtSize('ESTIMATED PRICE', 8), y: 669, size: 8, font: bold, color: muted });
     overview.drawText(amount, { x: pageRight - bold.widthOfTextAtSize(amount, 14), y: 650, size: 14, font: bold, color: ink });
   }
   overview.drawText('CONFIGURATION ID', { x: margin, y: 627, size: 8, font: bold, color: muted });

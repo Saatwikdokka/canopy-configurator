@@ -220,7 +220,7 @@ section.viewer { min-width: 0; }
   justify-content: space-between;
   gap: 8px;
 }
-.mock-label { color: var(--muted); font-size: .75rem; }
+.currency-label { color: var(--muted); font-size: .75rem; }
 .price-breakdown { display: grid; gap: 7px; margin: 0 0 13px; font-size: .84rem; }
 .price-breakdown div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .price-breakdown dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -261,3 +261,16 @@ section.viewer { min-width: 0; }
 .cart-receipt dd { margin: 0 0 4px; overflow-wrap: anywhere; }
 .panel .download-pdf { width: 100%; margin-top: 7px; }
 .panel .export-status { margin: 8px 0 0; color: var(--ink); font-size: .82rem; }
+
+.intro { display: flex; align-items: end; justify-content: space-between; gap: 15px; }
+.design-summary { margin: 8px 0 0; color: var(--muted); font-size: .98rem; }
+.design-summary span { margin: 0 5px; color: var(--strong-border); }
+.review-estimate { color: var(--ink); font-weight: 650; text-underline-offset: 4px; white-space: nowrap; }
+.review-estimate span { color: var(--focus); }
+.panel .cart-note { margin: 8px 0 4px; text-align: center; font-size: .8rem; }
+#order-summary { scroll-margin-top: 20px; }
+@media (max-width: 760px) {
+  .intro { flex-wrap: wrap; gap: 6px; }
+  .review-estimate { font-size: .9rem; }
+  #order-summary { scroll-margin-top: calc(clamp(235px, 37vh, 355px) + 40px); }
+}
